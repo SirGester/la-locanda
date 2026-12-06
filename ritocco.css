@@ -70,3 +70,33 @@
 
 @media screen{.ability-method{max-width:550px;margin:22px 0}.ability-method select{font-size:14px;padding:12px;border:1px solid #d5c6ad;border-radius:6px;background:#fffdf8;color:#443b30}.ability-budget{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#efe5d3;padding:15px 18px;border:1px solid #d4bd96;border-radius:7px;margin:18px 0}.ability-budget span{font-size:13px;color:#725d3e}.ability-box select{width:100%;min-width:0;font:16px Georgia,serif;padding:11px 5px;border:1px solid #cdb997;border-radius:5px;background:#fffbf2;color:#62432d;margin:9px 0}.ability-rolls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0 24px}.ability-roll{padding:12px;background:#f3ebdd;border:1px solid #dfceb0;border-radius:6px}.ability-roll small{display:block;font-size:10px;color:#876a43;letter-spacing:1px;margin-bottom:6px}.ability-roll div{display:flex;gap:7px;align-items:center}.ability-roll span,.ability-roll s{font-size:15px;display:grid;place-items:center;width:27px;height:29px;border:1px solid #c6ad87;border-radius:4px;background:#fffdf7}.ability-roll s{opacity:.5;text-decoration:line-through;background:#e3d9c8}.ability-roll b{margin-left:auto;color:#753139;font:22px Georgia,serif}@media(max-width:760px){.ability-method select{font-size:16px;width:100%}.ability-rolls{grid-template-columns:1fr}.ability-box select{font-size:16px}}}
 @media screen and (max-width:760px){.builder-panel .ability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Homepage: illustrazione approvata del drago. */
+
+@media screen{
+ .dragon-hero{background:#14261e;min-height:480px;padding:38px 36px;isolation:isolate;position:relative;border:1px solid #3b4e39;border-radius:9px}
+ .hero .home-dragon-art{position:absolute;top:0;right:0;width:76%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-2;display:block}
+ .dragon-hero:before{background:linear-gradient(90deg,#102219 0%,#102219fc 23%,#102219e8 32%,#10221986 43%,#10221910 57%,transparent 70%);z-index:-1}
+ .dragon-hero:after{inset:10px;border-color:#debf7f40}
+ .dragon-hero .hero-content{max-width:310px;z-index:1}.dragon-hero .eyebrow{font-size:9px;line-height:1.6;color:#dbc58c;letter-spacing:1.8px;margin-bottom:19px}
+ .dragon-hero h1{font-size:40px;line-height:1.14;letter-spacing:-.7px;text-shadow:0 2px 14px #051b12b3}.dragon-hero h1 em{color:#e7c98b}
+ .dragon-hero p{max-width:295px;font-size:14px;line-height:1.8;color:#e3ddc9;margin-top:21px;text-shadow:0 1px 8px #0b1e15}
+ .dragon-hero .hero-buttons{flex-direction:column;align-items:flex-start;gap:10px;margin-top:25px}
+ .dragon-hero .hero-buttons .button{min-height:43px;padding:10px 15px;font-size:12px}
+ .dragon-hero .button.ghost{background:#11281eaa;border-color:#d7c69d65;color:#f0e7d0}
+ .dragon-hero .hero-caption{right:22px;bottom:20px;color:#f4e6b7;font-size:8px;text-shadow:0 1px 5px #05180f;letter-spacing:1.3px}
+ @media(max-width:1100px){
+  .dragon-hero{min-height:0;padding:0;display:flex;flex-direction:column;align-items:stretch;background:#14261e;gap:0}
+  .hero .home-dragon-art{position:static;width:100%;height:auto;aspect-ratio:1376/768;object-fit:contain;z-index:0;order:0}
+  .dragon-hero:before{display:none}.dragon-hero:after{inset:8px;z-index:2}
+  .dragon-hero .hero-content{order:1;max-width:none;padding:30px 28px 33px;background:linear-gradient(130deg,#12281f,#1e3024)}
+  .dragon-hero .eyebrow{margin-bottom:13px}.dragon-hero h1{font-size:37px;line-height:1.12}
+  .dragon-hero h1 br{display:none}.dragon-hero h1 br:after{content:' '}
+  .dragon-hero h1 em{display:block}.dragon-hero p{max-width:none;margin-top:16px;font-size:14px}
+  .dragon-hero p br{display:none}.dragon-hero .hero-buttons{flex-direction:row;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .dragon-hero .hero-caption{display:none}
+ }
+ @media(max-width:600px){.dragon-hero .hero-content{padding:25px 21px 28px}.dragon-hero h1{font-size:32px;line-height:1.14}.dragon-hero .eyebrow{font-size:8px;letter-spacing:1.4px}.dragon-hero .hero-buttons{flex-direction:column;align-items:stretch;gap:10px}.dragon-hero .hero-buttons .button{width:100%;min-height:45px;font-size:12px}.dragon-hero p{font-size:14px;line-height:1.8}}
+}
+
+@media print{.home-dragon-art{display:none!important}}
