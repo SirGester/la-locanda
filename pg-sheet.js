@@ -57,7 +57,7 @@ if(extra.length)result.warnings.push(extra.length+' campi lunghi: testo completo
 doc.setTitle('Scheda personaggio · '+(s.name||'Avventuriero'));doc.setSubject('Modello originale 2024 fornito dall’utente; compilazione locale La Locanda.');doc.setCreator('La Locanda · PDF-lib');
 return {bytes:await doc.save(),warnings:result.warnings,originalPages:2,appendixPages,filledFields:Object.keys(result.text).length,spellRows:result.spellCount};}
 let assetsPromise;
-async function assets(){if(!assetsPromise)assetsPromise=Promise.all(['pdf/scheda-originale-2024.pdf','vendor/DejaVuSans.ttf'].map(async url=>{let r=await fetch(url);if(!r.ok)throw Error('Impossibile caricare '+url+'. Avvia il sito via HTTP o HTTPS.');return new Uint8Array(await r.arrayBuffer());})).catch(e=>{assetsPromise=null;throw e;});return assetsPromise;}
+async function assets(){if(!assetsPromise)assetsPromise=Promise.all(['scheda-originale-2024.pdf','DejaVuSans.ttf'].map(async url=>{let r=await fetch(url);if(!r.ok)throw Error('Impossibile caricare '+url+'. Avvia il sito via HTTP o HTTPS.');return new Uint8Array(await r.arrayBuffer());})).catch(e=>{assetsPromise=null;throw e;});return assetsPromise;}
 async function download(state){const [template,font]=await assets(),out=await generate(state,template,font),blob=new Blob([out.bytes],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Scheda-'+(state.name||'Avventuriero').replace(/[^a-z0-9àèéìòù_-]/gi,'-')+'-2024.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);return out;}
 return {mapState,spellRows,fitText,generate,download};
 })();
