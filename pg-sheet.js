@@ -57,7 +57,7 @@ for(const [name,checked]of Object.entries(result.checks))if(checked){let f=form.
 form.updateFieldAppearances(font);
 // Il modello non viene ridimensionato. Le note si aggiungono in coda; solo la copia per stampa viene appiattita.
 const entries=[...extra,...result.details];let page,y;const width=doc.getPage(0).getWidth(),height=doc.getPage(0).getHeight(),margin=40,ink=lib.rgb(.15,.14,.13);let appendixPages=0;
-const newPage=()=>{page=doc.addPage();page.setSize(width,height);appendixPages++;page.drawText('ALLEGATO · LA LOCANDA',{x:margin,y:height-40,size:13,font,color:ink});page.drawText('Dati esportati e note da completare · '+(s.name||'Personaggio'),{x:margin,y:height-58,size:8,font,color:ink,maxWidth:width-margin*2});page.drawText('Allegato '+appendixPages+' · Le prime due pagine sono il modello originale fornito.',{x:margin,y:22,size:7,font,color:ink});y=height-83;};
+const newPage=()=>{page=doc.addPage();page.setSize(width,height);appendixPages++;if(appendixPages===1){page.drawText('Allegato scheda personaggio',{x:margin,y:height-40,size:13,font,color:ink});page.drawText('Dati esportati e note da completare · '+(s.name||'Personaggio'),{x:margin,y:height-58,size:8,font,color:ink,maxWidth:width-margin*2});}page.drawText('Allegato '+appendixPages+' · Le prime due pagine sono il modello originale fornito.',{x:margin,y:22,size:7,font,color:ink});y=height-(appendixPages===1?83:40);};
 // Primo riquadro dell’allegato: ritratto facoltativo a sinistra, dati reali a destra.
 newPage();
 {
@@ -73,9 +73,6 @@ for(let i=0;i<tableRows.length;i++){const [label,value]=tableRows[i],valueLines=
 if(!tableRows.length){page.drawText('Completa i dati al passo Identità.',{x:tableX+6,y:tableY-14,size:9,font,color:muted});tableY-=28;}
 page.drawRectangle({x:tableX,y:tableY,width:tableW,height:top-tableY,borderColor:border,borderWidth:.5});
 y=Math.min(top-photoH,tableY)-17;
-const values=E.stats(s),labels=['FOR','DES','COS','INT','SAG','CAR'],boxW=(fullWidth-5*7)/6;
-for(let i=0;i<6;i++){const x=margin+i*(boxW+7),known=knownStat(s,E.abilities[i]),v=values[i];page.drawRectangle({x,y:y-43,width:boxW,height:43,color:tint,borderColor:border,borderWidth:.5});page.drawText(labels[i],{x:x+7,y:y-12,size:8,font,color:muted});page.drawText(known?String(v.total):'—',{x:x+7,y:y-29,size:13,font,color:ink});page.drawText(known?'Mod. '+signed(v.mod):'da assegnare',{x:x+7,y:y-39,size:6.8,font,color:muted});}
-y-=60;
 if(s.portrait?.sourceKey&&window.PGPortrait&&s.portrait.sourceKey!==PGPortrait.signature(s)){for(const line of wrapped('Ritratto da verificare: alcuni dati sono cambiati dopo il caricamento. L’immagine non viene aggiornata automaticamente.',font,8,fullWidth)){page.drawText(line,{x:margin,y,size:8,font,color:muted});y-=11;}y-=6;}
 for(const line of wrapped('I campi non compilati sono omessi; aspetto, segni particolari e testi completi proseguono nell’allegato.',font,8,fullWidth)){page.drawText(line,{x:margin,y,size:8,font,color:muted});y-=11;}
 y-=16;
