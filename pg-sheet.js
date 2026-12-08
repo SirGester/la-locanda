@@ -47,7 +47,7 @@ if(E.combat&&!E.combat(s).validHands)throw Error('Equipaggiamento attivo non val
 if(E.equipment(s).balanceCp<0)throw Error('Saldo negativo: correggi gli acquisti prima di esportare.');
 if(E.validation(s).some(x=>x.includes('punteggio base')||x.includes('superano 20')))throw Error('Correggi i punteggi di caratteristica prima di esportare.');
 if(E.abilityGeneration(s).errors.length)throw Error('Completa le caratteristiche: '+E.abilityGeneration(s).errors.join(' '));
-let result=mapState(s);const printReady=options.flatten===true;if(printReady)result.details[0].text=result.details[0].text.replace('Il PDF conserva i campi editabili.','Versione per la stampa: i dati sono incorporati nella pagina e i campi non sono modificabili.');const glyphFont=fontkit.create(fontBytes),allText=[...Object.values(result.text),...result.details.flatMap(d=>[d.title,d.text])].join('');let missing=[...new Set([...allText].filter(c=>c!=='\n'&&c!=='\r'&&!glyphFont.hasGlyphForCodePoint(c.codePointAt(0))))];if(missing.length)throw Error('Caratteri non disponibili nel font PDF: '+missing.slice(0,5).join(' ')+' . Sostituiscili nei testi prima di esportare.');let doc=await lib.PDFDocument.load(templateBytes);doc.registerFontkit(fontkit);const font=await doc.embedFont(fontBytes,{subset:false}),form=doc.getForm(),extra=[];
+const portraitAsset=s.portrait?await PGPortrait.get(s):null;let result=mapState(s);const printReady=options.flatten===true;if(printReady)result.details[0].text=result.details[0].text.replace('Il PDF conserva i campi editabili.','Versione per la stampa: i dati sono incorporati nella pagina e i campi non sono modificabili.');const glyphFont=fontkit.create(fontBytes),allText=[...Object.values(result.text),...result.details.flatMap(d=>[d.title,d.text])].join('');let missing=[...new Set([...allText].filter(c=>c!=='\n'&&c!=='\r'&&!glyphFont.hasGlyphForCodePoint(c.codePointAt(0))))];if(missing.length)throw Error('Caratteri non disponibili nel font PDF: '+missing.slice(0,5).join(' ')+' . Sostituiscili nei testi prima di esportare.');let doc=await lib.PDFDocument.load(templateBytes);doc.registerFontkit(fontkit);const font=await doc.embedFont(fontBytes,{subset:false}),form=doc.getForm(),extra=[];
 // /DR rende il font disponibile anche quando il lettore modifica i campi, non solo negli appearance stream.
 let dr=form.acroForm.dict.lookupMaybe(lib.PDFName.of('DR'),lib.PDFDict);if(!dr){dr=doc.context.obj({});form.acroForm.dict.set(lib.PDFName.of('DR'),dr);}let fonts=dr.lookupMaybe(lib.PDFName.of('Font'),lib.PDFDict);if(!fonts){fonts=doc.context.obj({});dr.set(lib.PDFName.of('Font'),fonts);}fonts.set(lib.PDFName.of(font.name),font.ref);
 // Il modello eredita /DA dall'AcroForm: impostarla sul campo evita errori dei compilatori PDF.
@@ -58,6 +58,29 @@ form.updateFieldAppearances(font);
 // Il modello non viene ridimensionato. Le note si aggiungono in coda; solo la copia per stampa viene appiattita.
 const entries=[...extra,...result.details];let page,y;const width=doc.getPage(0).getWidth(),height=doc.getPage(0).getHeight(),margin=40,ink=lib.rgb(.15,.14,.13);let appendixPages=0;
 const newPage=()=>{page=doc.addPage();page.setSize(width,height);appendixPages++;page.drawText('ALLEGATO · LA LOCANDA',{x:margin,y:height-40,size:13,font,color:ink});page.drawText('Dati esportati e note da completare · '+(s.name||'Personaggio'),{x:margin,y:height-58,size:8,font,color:ink,maxWidth:width-margin*2});page.drawText('Allegato '+appendixPages+' · Le prime due pagine sono il modello originale fornito.',{x:margin,y:22,size:7,font,color:ink});y=height-83;};
+// Primo riquadro dell’allegato: ritratto facoltativo a sinistra, dati reali a destra.
+newPage();
+{
+const accent=lib.rgb(.43,.17,.19),muted=lib.rgb(.40,.38,.34),border=lib.rgb(.80,.77,.71),tint=lib.rgb(.96,.95,.92),fullWidth=width-margin*2;
+const short=(value,size,maxWidth,maxLines=1)=>{let lines=wrapped(String(value),font,size,maxWidth);if(lines.length>maxLines){lines=lines.slice(0,maxLines);let last=lines.at(-1);while(last&&font.widthOfTextAtSize(last+'…',size)>maxWidth)last=last.slice(0,-1);lines[lines.length-1]=last+'…';}return lines;};
+for(const line of short(s.name||'Il tuo personaggio',17,fullWidth,2)){page.drawText(line,{x:margin,y,size:17,font,color:accent});y-=21;}
+const top=y-3,photoW=142,photoH=177.5,tableX=margin+photoW+14,tableW=fullWidth-photoW-14,labelW=115,tableRows=window.PGPortrait?PGPortrait.rows(s):[['Classe',s.class],['Specie',s.species],['Background',s.background]].filter(([,v])=>v);
+page.drawRectangle({x:margin,y:top-photoH,width:photoW,height:photoH,color:lib.rgb(.975,.967,.948),borderColor:border,borderWidth:.6});
+if(portraitAsset){const image=await doc.embedJpg(portraitAsset.dataUrl),factor=Math.min((photoW-4)/image.width,(photoH-4)/image.height),iw=image.width*factor,ih=image.height*factor;page.drawImage(image,{x:margin+(photoW-iw)/2,y:top-photoH+(photoH-ih)/2,width:iw,height:ih});}
+else{page.drawText('Ritratto facoltativo',{x:margin+20,y:top-photoH/2+3,size:10,font,color:muted});page.drawText('Caricalo al passo 7',{x:margin+24,y:top-photoH/2-13,size:8,font,color:muted});}
+let tableY=top;
+for(let i=0;i<tableRows.length;i++){const [label,value]=tableRows[i],valueLines=short(value,8.2,tableW-labelW-13,2),rowH=Math.max(15,valueLines.length*11+5);if(i%2===0)page.drawRectangle({x:tableX,y:tableY-rowH,width:tableW,height:rowH,color:tint});page.drawText(label,{x:tableX+5,y:tableY-10.5,size:7.3,font,color:muted});valueLines.forEach((line,j)=>page.drawText(line,{x:tableX+labelW,y:tableY-10.5-j*11,size:8.2,font,color:ink}));page.drawLine({start:{x:tableX,y:tableY-rowH},end:{x:tableX+tableW,y:tableY-rowH},color:border,thickness:.4});tableY-=rowH;}
+if(!tableRows.length){page.drawText('Completa i dati al passo Identità.',{x:tableX+6,y:tableY-14,size:9,font,color:muted});tableY-=28;}
+page.drawRectangle({x:tableX,y:tableY,width:tableW,height:top-tableY,borderColor:border,borderWidth:.5});
+y=Math.min(top-photoH,tableY)-17;
+const values=E.stats(s),labels=['FOR','DES','COS','INT','SAG','CAR'],boxW=(fullWidth-5*7)/6;
+for(let i=0;i<6;i++){const x=margin+i*(boxW+7),known=knownStat(s,E.abilities[i]),v=values[i];page.drawRectangle({x,y:y-43,width:boxW,height:43,color:tint,borderColor:border,borderWidth:.5});page.drawText(labels[i],{x:x+7,y:y-12,size:8,font,color:muted});page.drawText(known?String(v.total):'—',{x:x+7,y:y-29,size:13,font,color:ink});page.drawText(known?'Mod. '+signed(v.mod):'da assegnare',{x:x+7,y:y-39,size:6.8,font,color:muted});}
+y-=60;
+if(s.portrait?.sourceKey&&window.PGPortrait&&s.portrait.sourceKey!==PGPortrait.signature(s)){for(const line of wrapped('Ritratto da verificare: alcuni dati sono cambiati dopo il caricamento. L’immagine non viene aggiornata automaticamente.',font,8,fullWidth)){page.drawText(line,{x:margin,y,size:8,font,color:muted});y-=11;}y-=6;}
+for(const line of wrapped('I campi non compilati sono omessi; aspetto, segni particolari e testi completi proseguono nell’allegato.',font,8,fullWidth)){page.drawText(line,{x:margin,y,size:8,font,color:muted});y-=11;}
+y-=16;
+}
+
 for(const entry of entries){if(!page||y<100)newPage();for(const line of wrapped(entry.title,font,12,width-margin*2)){if(y<45)newPage();page.drawText(line,{x:margin,y,size:12,font,color:ink});y-=17;}for(const line of wrapped(entry.text,font,11,width-margin*2)){if(y<45)newPage();if(line)page.drawText(line,{x:margin,y,size:11,font,color:ink});y-=15;}y-=13;}
 if(extra.length)result.warnings.push(extra.length+' campi lunghi: testo completo conservato nell’allegato.');
 // Le appearance già aggiornate diventano contenuto di pagina: non dipendono dalla stampa dei moduli.
