@@ -1,3 +1,21 @@
+# Aggiornamento: PF attuali e temporanei sempre vuoti nei PDF
+
+Il campo Punti ferita temporanei, come Punti ferita attuali, resta SEMPRE vuoto nei nuovi PDF generati dal sito, sia modificabili sia per la stampa. Entrambi si compilano manualmente al tavolo. I PF massimi restano compilati normalmente; i valori nel registro del sito e nei JSON non vengono cancellati. I PDF già scaricati non cambiano retroattivamente.
+
+Pacchetto cumulativo per aggiornare il repository GitHub esistente: estrarre e caricare tutti i file nella cartella contenente index.html, sovrascrivendo quelli omonimi. Non caricare soltanto lo ZIP. Non cancellare gli altri file del sito. Include tutte le modifiche del pacchetto completo precedente e il font DejaVuSans-Bold.ttf: caricare anche questo file. Esportare prima le proprie schede JSON per sicurezza. Nessuna pubblicazione automatica da parte dell’assistente.
+
+--- Documentazione precedente (la regola sopra prevale) ---
+
+# Revisione PDF approvata
+
+Questo pacchetto cumulativo comprende il catalogo completo precedente e la revisione PDF approvata. Caricare TUTTI i file, incluso DejaVuSans-Bold.ttf. Privilegi di classe ingranditi (massimo 10 pt), solo nomi di privilegi e talenti; allegato leggibile con magie puntate, dati separati, intestazioni e numerazione. Tabella e ritratto conservati. Nell’allegato non compaiono Risorse attuali né Equipaggiamento attivo e calcolo della CA.
+
+IMPORTANTE: il campo Punti ferita attuali è SEMPRE vuoto nei nuovi PDF, modificabili o per stampa, anche se il registro del sito contiene un valore. Gestione manuale al tavolo. PF massimi, temporanei e dati salvati non cambiano. I PDF esportati in precedenza non vengono modificati retroattivamente.
+
+Esportare le proprie schede JSON prima di aggiornare. Nessun deploy automatico.
+
+--- Documentazione precedente ---
+
 # Aggiornamento «Aumenta di livello» — catalogo completo · revisione 2
 
 ## Che cosa contiene
