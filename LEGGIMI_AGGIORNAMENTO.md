@@ -1,3 +1,9 @@
+# Rimozione avviso in alto alla homepage
+
+Rimosso il riquadro «Avanzamento · Livelli 1–5» e relativo testo. Nessuna modifica alle funzioni di avanzamento, ai dati personali o alla pagina Ambito e limiti, che resta raggiungibile dal menu. Pacchetto cumulativo: estrarre e caricare tutti i file nel repository esistente sovrascrivendo gli omonimi, senza eliminare gli altri file del sito. Include le revisioni PDF già approvate con PF attuali e temporanei sempre vuoti. Nessun deploy automatico.
+
+--- Aggiornamenti precedenti ---
+
 # Aggiornamento: PF attuali e temporanei sempre vuoti nei PDF
 
 Il campo Punti ferita temporanei, come Punti ferita attuali, resta SEMPRE vuoto nei nuovi PDF generati dal sito, sia modificabili sia per la stampa. Entrambi si compilano manualmente al tavolo. I PF massimi restano compilati normalmente; i valori nel registro del sito e nei JSON non vengono cancellati. I PDF già scaricati non cambiano retroattivamente.

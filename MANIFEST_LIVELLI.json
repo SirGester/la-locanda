@@ -1,5 +1,5 @@
 {
-  "version": "catalogo-1-5-v2-pdf-pf-attuali-temporanei-manuali",
+  "version": "catalogo-1-5-v2-pdf-pf-manuali-no-banner",
   "archive": "locanda-schede-v2",
   "publishedByAssistant": false,
   "files": {
@@ -13,7 +13,7 @@
     "RAPPORTO_CATALOGO.md": "9689cab5a66bdab8ea580da86f5adb9b5dc64137b8e2d34724b0d625843bb3a7",
     "ambito.html": "c8ec4ebcf116bab8f0c84ee4f08f0f9b1f925aba2d9bc263e2b98bcd1bb2b34f",
     "app.js": "82473cefeeea9e4d8df2cd4f0c67e2aa15eeb22d5a32597d5ee34867865bdde4",
-    "index.html": "037650023ff6480872380524f77a7161443ebdf570258c4cdb75496a6de8fa8c",
+    "index.html": "c4e0950103c069ac990cf04779521e52f9f9a523365047ea372cc93928a23545",
     "pg-adventure-ui.js": "b860e557227c63f33a8a0ea9e3f9b1dfa18bec27f7e1ee07ab80bcea38616c94",
     "pg-adventure.js": "8ba249bd8a51c27a4c5b5b8b0cabefb50f801ba54e0e0cf0c8df8508b34b704c",
     "pg-archive-ui.js": "72eef1420e28a0c82269ac2cda8330736f2086fe70001c002d9385759d9c2ca6",
@@ -65,7 +65,7 @@
     "pg-sheet.js": "6ad24ecb9325df1e3cf63645de5bfae776cbba54d3fb78fa5a70452b2453227b",
     "DejaVuSans-Bold.ttf": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890",
     "LICENZA_DejaVu.txt": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
-    "LEGGIMI_AGGIORNAMENTO.md": "76e983a1423689a6ba2d5b06e7e896041bb1b7c044e178484c51bb642ed6e99d"
+    "LEGGIMI_AGGIORNAMENTO.md": "08ea32aee37b9ec8831f3e40dfe3b11c7fc6cc4a693e5330009af3f49e1bfec7"
   },
   "updateFiles": [
     "FONTI-SRD.md",
