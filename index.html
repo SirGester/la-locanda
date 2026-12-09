@@ -1,9 +1,58 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#742d32"><meta name="description" content="Una guida italiana a D&D 2024 per avventurieri e Dungeon Master. Regole, equipaggiamento, condizioni e strumenti al tavolo."><title>La Locanda — Guida & Prontuario 2024</title><link rel="icon" href="sigillo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=ritratto-servizi-3"><link rel="stylesheet" href="pg-style.css?v=ritratto-servizi-3"><link rel="stylesheet" href="ritocco.css?v=ritratto-servizi-3"></head>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#742d32"><meta name="description" content="Una guida italiana a D&D 2024 per avventurieri e Dungeon Master. Regole, equipaggiamento, condizioni e strumenti al tavolo."><title>La Locanda — Guida & Prontuario 2024</title><link rel="icon" href="sigillo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=catalogo-1-5-v2"><link rel="stylesheet" href="pg-style.css?v=catalogo-1-5-v2"><link rel="stylesheet" href="ritocco.css?v=catalogo-1-5-v2"></head>
 <body><a href="#main" class="skip">Vai al contenuto</a><header class="topbar"><button class="icon-button mobile-menu" id="menu-toggle" aria-label="Apri navigazione" aria-expanded="false"></button><a class="brand" href="#/"><span class="brand-mark" data-icon="d20"></span><span>La Locanda<small>GUIDA & PRONTUARIO · 2024</small></span></a><nav class="topnav" aria-label="Navigazione principale"><a href="#/" data-top="home">La locanda</a><a href="#/basi" data-top="players">Guida al gioco</a><a href="#/prontuario" data-top="dm">Prontuario DM</a></nav><div class="top-actions"><button class="search-launch" id="search-open" aria-label="Cerca nelle regole"><span data-icon="search"></span><span>Cerca nelle regole…</span><kbd>⌘ K</kbd></button><button id="dice-open" class="icon-button" title="Tira i dadi" aria-label="Apri lanciadadi"><span data-icon="dice"></span></button></div></header>
-<div class="layout"><aside class="sidebar" id="sidebar" aria-label="Indice del sito"><div class="sidebar-heading">IL TUO TAVOLO, UNA GUIDA.</div><a href="#/" class="side-link" data-route=""><span data-icon="home"></span>Benvenuto<span class="side-chevron">›</span></a><div class="nav-label">PER GLI AVVENTURIERI</div><nav id="player-nav"></nav><div class="nav-label dm-label">DIETRO LO SCHERMO <span>DM</span></div><nav id="dm-nav"></nav><div class="sidebar-bottom"><a class="side-link" href="#/preferiti" data-route="preferiti"><span data-icon="bookmark"></span>I miei preferiti<span id="fav-count">0</span></a><a class="side-link" href="#/biblioteca" data-route="biblioteca"><span data-icon="download"></span>Biblioteca PDF</a><a class="side-link" href="stato.html"><span data-icon="scroll"></span>Stato e anteprima<span class="side-chevron">›</span></a><div class="edition"><i></i> Solo regole 2024<span>Italiano · Sintesi con fonti</span></div></div></aside><div class="sidebar-backdrop" id="sidebar-backdrop"></div><main id="main" tabindex="-1"></main></div>
+<aside class="pg-candidate-notice" aria-label="Avanzamento e limiti"><strong>AVANZAMENTO · LIVELLI 1–5</strong><span>Monoclasse · schede precedenti: importazione guidata · <a href="ambito.html">Ambito e limiti</a></span></aside><div class="layout"><aside class="sidebar" id="sidebar" aria-label="Indice del sito"><div class="sidebar-heading">IL TUO TAVOLO, UNA GUIDA.</div><a href="#/" class="side-link" data-route=""><span data-icon="home"></span>Benvenuto<span class="side-chevron">›</span></a><div class="nav-label">PER GLI AVVENTURIERI</div><nav id="player-nav"></nav><div class="nav-label dm-label">DIETRO LO SCHERMO <span>DM</span></div><nav id="dm-nav"></nav><div class="sidebar-bottom"><a class="side-link" href="#/preferiti" data-route="preferiti"><span data-icon="bookmark"></span>I miei preferiti<span id="fav-count">0</span></a><a class="side-link" href="#/biblioteca" data-route="biblioteca"><span data-icon="download"></span>Biblioteca PDF</a><a class="side-link" href="ambito.html"><span data-icon="scroll"></span>Ambito e limiti<span class="side-chevron">›</span></a><div class="edition"><i></i> Solo regole 2024<span>Italiano · Sintesi con fonti</span></div></div></aside><div class="sidebar-backdrop" id="sidebar-backdrop"></div><main id="main" tabindex="-1"></main></div>
 <footer class="site-footer"><span>LA LOCANDA <b>✦</b> Buone storie cominciano attorno a un tavolo.</span><a href="#/fonti">Fonti e note del progetto</a><span>Progetto amatoriale non ufficiale · D&D 2024</span></footer>
 <dialog id="search-dialog" class="search-dialog"><div class="modal-search"><span data-icon="search"></span><input id="global-search" type="search" placeholder="Cerca una regola, un oggetto, una condizione…" aria-label="Ricerca globale" autocomplete="off"><button class="close-button" data-close="search-dialog" aria-label="Chiudi ricerca">Esc</button></div><div class="search-meta" id="search-meta">Cerca nei sei moduli del prontuario e nella guida.</div><div class="search-results" id="search-results"></div><div class="search-foot">Regole italiane 2024 <span>↵ Apri un risultato · Esc Chiudi</span></div></dialog>
 <dialog id="detail-dialog" class="detail-dialog"><button class="close-button modal-x" data-close="detail-dialog" aria-label="Chiudi scheda">×</button><div id="detail-content"></div></dialog>
 <dialog id="dice-dialog" class="dice-dialog"><button class="close-button modal-x" data-close="dice-dialog" aria-label="Chiudi lanciadadi">×</button><div class="eyebrow">IL DESTINO NELLE TUE MANI</div><h2>Che i dadi decidano.</h2><p>Un piccolo strumento per il tuo tavolo.</p><div class="dice-options" id="dice-options"></div><label class="field-label" for="dice-mod">Modificatore</label><input type="number" id="dice-mod" value="0" min="-99" max="99"><div class="dice-result" id="dice-result" aria-live="polite">—</div><button class="button primary" id="roll-die">Tira il d20</button><div class="dice-history" id="dice-history"></div></dialog>
-<div id="toast" role="status"></div><script src="data.js?v=ritratto-servizi-3"></script><script src="guida.js?v=ritratto-servizi-3"></script><script src="pg-data.js?v=ritratto-servizi-3"></script><script src="pg-engine.js?v=ritratto-servizi-3"></script><script src="pg-combat-data.js?v=ritratto-servizi-3"></script><script src="pg-combat.js?v=ritratto-servizi-3"></script><script src="pg-origins.js?v=ritratto-servizi-3"></script><script src="pg-spell-text.js?v=ritratto-servizi-3"></script><script src="app.js?v=ritratto-servizi-3"></script><script src="pg-portrait.js?v=ritratto-servizi-3"></script><script src="pg-ui.js?v=ritratto-servizi-3"></script><script src="pdf-lib.min.js?v=ritratto-servizi-3"></script><script src="fontkit.min.js?v=ritratto-servizi-3"></script><script src="pg-sheet.js?v=ritratto-servizi-3"></script><script src="pg-state.js?v=ritratto-servizi-3"></script><script src="pg-library.js?v=ritratto-servizi-3"></script></body></html>
+<div id="toast" role="status"></div><script src="pg-storage.js?v=catalogo-1-5-v2"></script><script src="data.js?v=catalogo-1-5-v2"></script>
+<script src="guida.js?v=catalogo-1-5-v2"></script>
+<script src="pg-data.js?v=catalogo-1-5-v2"></script>
+<script src="pg-engine.js?v=catalogo-1-5-v2"></script>
+<script src="pg-combat-data.js?v=catalogo-1-5-v2"></script>
+<script src="pg-combat.js?v=catalogo-1-5-v2"></script>
+<script src="pg-origins.js?v=catalogo-1-5-v2"></script>
+<script src="pg-fighter-data.js?v=catalogo-1-5-v2"></script>
+<script src="pg-levels.js?v=catalogo-1-5-v2"></script>
+<script src="pg-adventure.js?v=catalogo-1-5-v2"></script>
+<script src="pg-spell-text.js?v=catalogo-1-5-v2"></script>
+<script src="pg-druid-data.js?v=catalogo-1-5-v2"></script>
+<script src="pg-druid-levels.js?v=catalogo-1-5-v2"></script>
+<script src="pg-barbarian-levels.js?v=catalogo-1-5-v2"></script>
+<script src="pg-rogue-levels.js?v=catalogo-1-5-v2"></script>
+<script src="pg-monk-levels.js?v=catalogo-1-5-v2"></script>
+<script src="pg-paladin-data.js?v=catalogo-1-5-v2"></script>
+<script src="pg-paladin-levels.js?v=catalogo-1-5-v2"></script>
+<script src="pg-ranger-data.js?v=catalogo-1-5-v2"></script>
+<script src="pg-ranger-levels.js?v=catalogo-1-5-v2"></script>
+<script src="pg-bard-data.js?v=catalogo-1-5-v2"></script>
+<script src="pg-bard-levels.js?v=catalogo-1-5-v2"></script>
+<script src="pg-cleric-data.js?v=catalogo-1-5-v2"></script>
+<script src="pg-cleric-levels.js?v=catalogo-1-5-v2"></script>
+<script src="pg-wizard-data.js?v=catalogo-1-5-v2"></script>
+<script src="pg-wizard-levels.js?v=catalogo-1-5-v2"></script>
+<script src="pg-sorcerer-data.js?v=catalogo-1-5-v2"></script>
+<script src="pg-sorcerer-levels.js?v=catalogo-1-5-v2"></script>
+<script src="pg-warlock-data.js?v=catalogo-1-5-v2"></script>
+<script src="pg-warlock-levels.js?v=catalogo-1-5-v2"></script>
+<script src="pg-resources.js?v=catalogo-1-5-v2"></script>
+<script src="app.js?v=catalogo-1-5-v2"></script>
+<script src="pg-portrait.js?v=catalogo-1-5-v2"></script>
+<script src="pg-ui.js?v=catalogo-1-5-v2"></script>
+<script src="pdf-lib.min.js?v=catalogo-1-5-v2"></script>
+<script src="fontkit.min.js?v=catalogo-1-5-v2"></script>
+<script src="pg-sheet.js?v=catalogo-1-5-v2"></script>
+<script src="pg-state.js?v=catalogo-1-5-v2"></script>
+<script src="pg-library.js?v=catalogo-1-5-v2"></script>
+
+<script src="pg-adventure-ui.js?v=catalogo-1-5-v2"></script><script src="pg-progression-ui.js?v=catalogo-1-5-v2"></script>
+<script src="pg-level-review.js?v=catalogo-1-5-v2"></script>
+<script src="pg-level-gains.js?v=catalogo-1-5-v2"></script>
+<script src="pg-level-ui.js?v=catalogo-1-5-v2"></script>
+<script src="pg-warlock-ui.js?v=catalogo-1-5-v2"></script>
+<script src="pg-rest-ui.js?v=catalogo-1-5-v2"></script>
+<script src="pg-resource-ui.js?v=catalogo-1-5-v2"></script>
+<script src="pg-recovery-ui.js?v=catalogo-1-5-v2"></script>
+<script src="pg-cure-ui.js?v=catalogo-1-5-v2"></script>
+<script src="pg-species-ui.js?v=catalogo-1-5-v2"></script><script src="pg-archive.js?v=catalogo-1-5-v2"></script><script src="pg-archive-ui.js?v=catalogo-1-5-v2"></script></body></html>

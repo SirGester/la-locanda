@@ -1,0 +1,53 @@
+# Aggiornamento «Aumenta di livello» — catalogo completo · revisione 2
+
+## Che cosa contiene
+Questo ZIP **sostituisce il precedente Aggiornamento_Aumenta_Livello.zip**. È cumulativo: contiene anche l’avanzamento 1–5 già consegnato e si applica al sito stabile con la patch armatura/scudo installata, anche se non è stato caricato il precedente ZIP livelli. Non richiede di installarli entrambi. NON usare il vecchio pacchetto candidato/prova privata.
+
+Sono inclusi i file nuovi e quelli cambiati, con i nomi originali alla radice. I file rimasti uguali non sono duplicati. Il sito comprende dodici classi monoclasse, dieci specie, 48 sottoclassi nel perimetro1–5. Un livello alla volta, scelte, confronto, annullamento, conferma e copia precedente; nessuna selezione delle mani. Conservati armatura/scudo da inventario e gli aggiornamenti del laboratorio già verificati. Il livello non è un riposo: leggere massimi, nuove quote e residui nel confronto.
+
+## Prima di aggiornare il sito
+1. Dalla versione attuale, usare **Le mie schede → Esporta tutte le schede** e conservare il JSON fuori dal browser. Questo comando include i ritratti. Ogni persona che usa il sito deve fare il proprio backup: le schede non sono su GitHub né sul server.
+2. Conservare una copia dei file del sito precedente. Il ripristino del codice NON ripristina i dati del browser e non converte al primo livello i personaggi avanzati.
+3. Chiudere le altre schede della Locanda e non cancellare i dati del sito.
+
+## Caricamento manuale su GitHub
+- Estrarre lo ZIP. Caricare **tutti i file del pacchetto** nella stessa cartella del sito che contiene già `index.html`, aggiungendo i nuovi e sostituendo gli omonimi. Non caricare lo ZIP stesso e non creare una sottocartella aggiuntiva.
+- Non caricare soltanto tre file: questo aggiornamento integra motori, interfaccia, archivi e fogli PDF.
+- `LEGGIMI_AGGIORNAMENTO.md` e `MANIFEST_LIVELLI.json` sono documentazione/controllo: non sono necessari al funzionamento. Tutti gli altri file nel pacchetto vanno mantenuti.
+- Attendere che l'aggiornamento del sito sia terminato, quindi fare una ricarica completa. Gli URL di JS e CSS hanno un nuovo identificatore di versione per evitare la vecchia cache. Non usare la pagina mentre è ancora in corso un caricamento parziale dei file.
+- Questa consegna non effettua alcuna pubblicazione automaticamente. Le prove sono sulla copia locale estratta, non sul dominio pubblico.
+
+## Come ritrovare le schede precedenti
+La raccolta operativa nuova è `locanda-schede-v2`; la precedente `locanda-schede-v1` resta intatta. Il laboratorio usa nomi differenti. Non avviene alcuna migrazione automatica: inizialmente la nuova raccolta può apparire vuota, senza che le vecchie schede siano state cancellate.
+
+Sul medesimo dominio, protocollo e porta, nello stesso browser/profilo:
+1. Aprire **Le mie schede → Passaggio schede precedenti e backup** (oppure **Sicurezza archivi**).
+2. Scegliere **Importa archivio precedente**.
+3. Scaricare il backup sicurezza proposto: comprende originali, raccolta corrente, immagini e copie locali pertinenti.
+4. Riselezionare lo stesso file nel campo di verifica; poi selezionare il consenso e confermare la migrazione.
+5. Aprire una delle schede importate e controllarla. Le scelte mancanti vengono segnalate, non completate automaticamente. Solo una scheda valida può avanzare dal riepilogo.
+
+La migrazione aggiunge copie, non sposta o elimina gli originali. **Non ripeterla se le schede sono già state importate**, altrimenti crea altre copie. Se si cambia browser, dispositivo, dominio, protocollo o porta, importare il normale JSON precedentemente esportato tramite **Importa JSON**, senza aspettarsi la lettura automatica dei vecchi dati.
+
+## Utilizzo e sicurezza
+- Il pulsante **Aumenta di livello** è nel riepilogo, sotto Progressione del personaggio. Al5° compare il limite, senza avanzamento al6°.
+- Prima della conferma si può tornare alle scelte o annullare senza cambiare la scheda. Dopo la conferma è scaricabile il JSON prima dell'ultimo livello, finché la copia locale esiste.
+- Il normale JSON della scheda non comprende tutte le copie precedenti. Usare anche **Sicurezza archivi → Prepara backup completo** e salvarlo fuori dal browser.
+- I backup sicurezza di questa versione hanno scope `locanda-v2`. Quelli del laboratorio sono intenzionalmente distinti e non si ripristinano qui direttamente: per trasferire schede dal laboratorio esportare/importare il normale JSON.
+- I dati e i backup non sono cifrati. Non caricarli su GitHub o su servizi pubblici. Nessun account o sincronizzazione automatica. Cancellare i dati del sito elimina le copie locali.
+- Servono HTTPS (come GitHub Pages) o localhost e un browser con WebCrypto e IndexedDB. La navigazione privata o memoria piena possono impedire il salvataggio; esportare prima di chiudere.
+- In caso di errore, interrompere l'operazione e conservare i file di backup. Non ripristinare i JSON avanzati con il vecchio creatore di solo primo livello.
+
+## Limiti dichiarati
+Niente multiclasse, livelli6–20 o PE automatici. Le liste di classe di tutti i trucchetti e incantesimi di 1°–3° sono incluse e confrontate con il MdG 2024 IT. Le scelte sono filtrate per il livello reale del PG: al 5° Paladino e Ranger arrivano agli incantesimi di 2°, non di 3°. L’audit editoriale integrale di tutte le descrizioni preesistenti resta separato dalla verifica di completezza delle opzioni, conclusa per questo perimetro. Effetti condizionali, tiri, autorizzazione del DM e gestione al tavolo restano come indicato nell'interfaccia. Nessuna nuova carta incantesimo generata.
+
+Sono inclusi i sei PDF di prontuario già presenti nel progetto/laboratorio per non lasciare collegamenti mancanti: non sono nuove carte e questa consegna non certifica ulteriori diritti di distribuzione. Vedere le fonti e attribuzioni del progetto.
+
+`MANIFEST_LIVELLI.json` elenca le impronte SHA256 della versione completa attesa (compresi i file invariati che restano sul sito); non la propria impronta. Il pacchetto non contiene schede personali, fixture o strumenti di sviluppo.
+
+## Catalogo di questa revisione
+213 magie uniche: 34 trucchetti, 64 di 1°, 63 di 2°, 52 di 3°. Le tre aggiunte al catalogo generale sono Evoca raffica, Freccia folgorante e Punizione accecante: appartengono a liste consultabili, ma non sono sbloccate da Paladino/Ranger entro il 5° del PG.
+
+Liste e scuole centralizzate dopo il caricamento delle integrazioni, classi e riferimenti al manuale uniformati; nomi corretti Richiama bestia, Richiama non morto e Scudo. Il duplicato storico Ingrandire/ridurre è mostrato una sola volta nel catalogo, senza eliminare nessuno dei due ID usati dai vecchi JSON.
+
+Verifiche: 565 appartenenze alle liste di classe; 3.516 selezioni effettive in avanzamenti e round-trip JSON; copertura opzioni delle 32 sottoclassi incantatrici; 182 percorsi di regressione; prova Chromium e generazione PDF modificabile/stampa. Il rapporto di dettaglio è incluso. Nessun deploy online eseguito.
