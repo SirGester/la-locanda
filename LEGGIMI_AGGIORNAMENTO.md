@@ -1,3 +1,41 @@
+# La Locanda — aumento di livello 1–11
+
+Pacchetto cumulativo `livelli-1-11-v1`, preparato a partire dal candidato finale Warlock 9–11, dopo le dodici tappe di classe. Non richiede di caricare uno alla volta i checkpoint di sviluppo.
+
+## Ambito
+- Dodici classi monoclasse, quattro sottoclassi per classe, dieci specie; avanzamento un livello alla volta fino all’11°.
+- Scelte, confronto, annullamento, conferma e copia JSON precedente; acquisizioni e risorse secondo la classe.
+- Il livello NON è un riposo: si aggiungono le nuove quote, non si ricaricano automaticamente i consumi precedenti.
+- Warlock: all’11° tre slot del Patto di 5°; Arcanum Mistico di 6° con utilizzo separato al lungo, non uno slot di 6°.
+- Livelli 12–20 e multiclasse esclusi. Scontri e tesori non inclusi.
+- Effetti condizionali, tiri, bersagli, concentrazione, danni, resistenze, pagamenti e recuperi condizionali restano manuali. Le descrizioni condivise degli incantesimi non hanno un nuovo audit integrale.
+
+## Installazione
+Questa patch è stata confrontata con lo ZIP attuale `la-locanda-main-v4.zip` fornito su Drive (SHA256 `2656820e274d5382d6cf099cab0a740f762107632e22b5d68a4d7561d2ac646d`). I file di codice e gli asset comuni coincidono con la base stabile usata nei collaudi. Non è un sito completo: immagini, font, librerie e gli altri file invariati devono essere già presenti.
+
+1. Ogni utilizzatore deve esportare le proprie schede e il backup di sicurezza prima dell’aggiornamento. I dati sono nel suo browser, non su GitHub.
+2. Conservare una copia del repository precedente. Se il repository è stato modificato dopo la copia stabile qui verificata, confrontare i file prima di sovrascriverli.
+3. Caricare TUTTI i file della cartella `DA_CARICARE` accanto all’`index.html` del sito, mantenendo i nomi. Sostituire gli omonimi. Non creare una sottocartella `DA_CARICARE` nel sito.
+4. Fare prima una prova su un branch con anteprima o su una copia locale; poi pubblicare dal branch/cartella configurato in GitHub Pages solo dopo la verifica.
+5. Ricaricare completamente la pagina dopo il deploy. L’index usa il nuovo identificatore cache `livelli-1-11-v1`. Non cancellare i dati del sito per aggiornare il codice.
+
+Il pacchetto non cambia chiavi localStorage, nomi dei database dei ritratti o identificatori JSON. L’identificatore storico interno `mdg2024-monoclasse-1-5` rimane intenzionalmente invariato per la compatibilità: non indica il nuovo limite operativo. Sulla stessa origine le schede v2 restano nella stessa raccolta; non serve ripetere una migrazione già completata. Su un’altra origine usare l’importazione esplicita dei JSON.
+
+## Verifica pratica prima della pubblicazione
+Aprire una copia fittizia di una scheda, raggiungere il riepilogo e premere «Aumenta di livello». Provare annullamento, anteprima, conferma e riapertura; verificare il limite 11, l’esportazione/importazione JSON e il PDF. Provare anche una vecchia scheda senza avanzarla. Controllare che non ci siano errori o file mancanti nella console del browser.
+
+Per istruzioni dettagliate, inventario e controllo SHA256 consultare i file esterni alla cartella DA_CARICARE nello ZIP di consegna.
+
+## Ripristino
+Il ripristino del codice non ripristina i dati del browser. Dopo avere salvato schede di livello 6–11, la vecchia versione 1–5 non è adatta ad aprirle: conservare sia il backup pre-aggiornamento sia i nuovi JSON. Non cancellare la raccolta e non forzare il livello a mano.
+
+## Stato della consegna
+Nessun commit, push o deploy eseguito dall’assistente. Rispetto al candidato collaudato sono stati aggiornati solo i testi di ambito/interfaccia, il banner sperimentale, le versioni cache e la documentazione; le regole del motore sono le stesse. I controlli della consegna sono elencati in COLLAUDI_CONSEGNA.json, incluso nello ZIP ma non da caricare nel sito.
+
+## Revisioni precedenti conservate
+
+La parte seguente è lo storico originale del tuo ZIP v4. Le istruzioni 1–11 sopra prevalgono sulle indicazioni storiche 1–5. Restano confermati:nessun riquadro aggiuntivo in homepage,PF attuali e temporanei vuoti nei nuovi PDF,font e impaginazione revisionati.
+
 # Rimozione avviso in alto alla homepage
 
 Rimosso il riquadro «Avanzamento · Livelli 1–5» e relativo testo. Nessuna modifica alle funzioni di avanzamento, ai dati personali o alla pagina Ambito e limiti, che resta raggiungibile dal menu. Pacchetto cumulativo: estrarre e caricare tutti i file nel repository esistente sovrascrivendo gli omonimi, senza eliminare gli altri file del sito. Include le revisioni PDF già approvate con PF attuali e temporanei sempre vuoti. Nessun deploy automatico.
