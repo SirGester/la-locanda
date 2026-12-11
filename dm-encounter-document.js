@@ -1,0 +1,46 @@
+(function(root){'use strict';
+const node=typeof module==='object'&&module.exports;
+const C=node?require('./dm-encounter-catalog'):root.DMEncounterCatalog;
+const B=node?require('./dm-encounter-budget'):root.DMEncounterBudget;
+const G=node?require('./dm-encounter-generator'):root.DMEncounterGenerator;
+const FORMAT='la-locanda-incontro',VERSION=1,MAX_BYTES=300000;
+const NOTE='Catalogo pilota; non contiene statistiche complete. Non è un JSON personaggio o combattimento.';
+function integer(v,a,b,label){if(!Number.isInteger(v)||v<a||v>b)throw Error(label+' non valido.');return v;}
+function text(v,max,label,empty=true){if(typeof v!=='string'||v.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(v)||(!empty&&!v.trim()))throw Error(label+' non valido.');return v;}
+function options(o){
+ if(!o||typeof o!=='object'||!Array.isArray(o.levels)||o.levels.length<1||o.levels.length>12)throw Error('Inserisci da 1 a 12 livelli di personaggio.');
+ const levels=o.levels.map(v=>integer(v,1,20,'Livello'));B.budgets(levels);
+ if(!B.keys.includes(o.difficulty))throw Error('Difficoltà non valida.');
+ const habitat=text(o.habitat,100,'Ambiente'),type=text(o.type,100,'Tipo');
+ if(habitat&&!C.entries.some(e=>e.habitats.includes(habitat)))throw Error('Ambiente non presente nel catalogo attuale.');
+ if(type&&!C.entries.some(e=>e.type===type))throw Error('Tipo non presente nel catalogo attuale.');
+ const maxKinds=integer(o.maxKinds,1,3,'Varietà massima'),maxCreatures=integer(o.maxCreatures,1,20,'Massimo creature');
+ for(const k of ['coherent','avoidStronger','inLair'])if(typeof o[k]!=='boolean')throw Error('Opzione '+k+' non valida.');
+ return {levels,difficulty:o.difficulty,habitat,type,maxKinds,maxCreatures,coherent:o.coherent,avoidStronger:o.avoidStronger,inLair:o.inLair};
+}
+function normalize(x){
+ if(!x||x.format!==FORMAT||x.version!==VERSION)throw Error('Non è una composizione della Locanda compatibile (versione 1). Non usare JSON personaggio o combattimento.');
+ const catalogVersion=text(x.catalogVersion,80,'Versione catalogo',false),o=options(x.options);
+ const title=text(x.title===undefined?'':x.title,120,'Titolo'),dmNotes=text(x.dmNotes===undefined?'':x.dmNotes,4000,'Note del DM');
+ const initiativeMode=x.initiativeMode===undefined?'manuale':x.initiativeMode;if(!['manuale','fissa'].includes(initiativeMode))throw Error('Modalità iniziativa non valida.');
+ const seed=x.seed===null?null:integer(x.seed,0,4294967295,'Seme');
+ if(!Array.isArray(x.groups)||x.groups.length>100)throw Error('Composizione non valida (massimo 100 righe).');
+ for(const g of x.groups)if(!g||typeof g.id!=='string'||!C.entries.some(e=>e.id===g.id&&e.verified))throw Error('Una creatura non è disponibile nel catalogo attuale. Importazione interrotta senza scartare righe.');
+ const score=G.evaluate(o.levels,x.groups,o.difficulty),groups=score.groups.map(g=>({id:g.id,count:g.count,inLair:g.inLair}));
+ const warnings=[];if(catalogVersion!==C.version)warnings.push('Il file proviene dal catalogo '+catalogVersion+'. I valori sono ricalcolati dal catalogo attuale '+C.version+'.');
+ if(x.summary&&(x.summary.xp!==score.xp||x.summary.budget!==score.budget))warnings.push('I totali memorizzati differiscono: PE e budget sono stati ricalcolati dalle creature e dai livelli, non accettati dal file.');
+ return {document:{format:FORMAT,version:VERSION,catalogVersion:C.version,title,dmNotes,initiativeMode,options:o,seed,groups,summary:{xp:score.xp,budget:score.budget},note:NOTE},warnings};
+}
+function create(data){return normalize({...data,format:FORMAT,version:VERSION,catalogVersion:C.version}).document;}
+function parse(raw){if(typeof raw!=='string'||new TextEncoder().encode(raw).byteLength>MAX_BYTES)throw Error('File troppo grande o non valido (massimo 300 KB).');let x;try{x=JSON.parse(raw);}catch(e){throw Error('JSON non valido.');}return normalize(x);}
+function config(doc){const d=normalize(doc).document,o=d.options,mixed=new Set(o.levels).size>1;return {count:String(o.levels.length),level:String(o.levels[0]),mixed:mixed?o.levels.join(', '):'',difficulty:o.difficulty,habitat:o.habitat,type:o.type,maxKinds:String(o.maxKinds),maxCreatures:String(o.maxCreatures),coherent:o.coherent,avoidStronger:o.avoidStronger,inLair:o.inLair};}
+const h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const labels={bassa:'Bassa',moderata:'Moderata',alta:'Alta'};
+const warningText={creature_senza_pe:'Creature da 0 PE: il solo budget non ne valuta l’impatto.',creature_gs_zero:'Creature di GS 0: usale con cautela.',gs_superiore_al_livello_di_almeno_un_pg:'Almeno una creatura ha GS superiore al livello di un personaggio: un singolo attacco o una capacità potrebbero metterlo fuori combattimento.',molte_creature:'Più di due creature per personaggio: attenzione all’economia delle azioni, specialmente ai livelli 1–2.',molti_blocchi_statistiche:'Più di tre blocchi statistiche possono rallentare la gestione.',livelli_misti_convenzione_progetto:'Livelli diversi: il budget è la somma individuale, convenzione del progetto.'};
+const css='body{margin:0;background:#fff;color:#211e1a;font:15px/1.6 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:36px 24px}h1{font:700 32px Georgia,serif;overflow-wrap:anywhere}h2{font:700 23px Georgia,serif}h3{margin:0;font-size:19px}p{margin:8px 0}article.creature{border-top:1px solid #bbb;padding:16px 0;break-inside:avoid}small,.muted{color:#554c43}.dm-notes{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #8c6637;padding:12px;background:#faf4e8}strong{font-weight:700}.warning{border:1px solid #bbb;padding:12px}footer{border-top:1px solid #bbb;margin-top:30px;font-size:12px}@media print{main{padding:0;max-width:none}body{font-size:11pt}.dm-notes{background:none}h1,h2,h3{break-after:avoid}.warning,footer{break-inside:avoid}a{color:inherit;text-decoration:none}}';
+function printable(input){const d=normalize(input).document,o=d.options,score=G.evaluate(o.levels,d.groups,o.difficulty),n=v=>v.toLocaleString('it-IT');
+ return `<header><p class="muted">LA LOCANDA · STRUMENTI DM · COMPOSIZIONE IN PROVA</p><h1>${h(d.title||'Scontro senza titolo')}</h1><p>${o.levels.length} personaggi · livelli ${o.levels.join(', ')} · difficoltà ${labels[o.difficulty]}</p><p><strong>${n(score.xp)} PE</strong> / ${n(score.budget)} PE · ${score.creatures} creature · ${score.remaining>=0?n(score.remaining)+' PE disponibili':n(-score.remaining)+' PE oltre il budget'}</p><p class="muted">Iniziativa prevista alla preparazione: ${d.initiativeMode==='fissa'?'valore fisso del blocco':'tiro manuale, bonus come riferimento'}. Catalogo ${h(C.version)}: dati sintetici, capacità e varianti manuali.</p></header>${d.dmNotes?`<section><h2>Note riservate del DM</h2><div class="dm-notes">${h(d.dmNotes)}</div></section>`:''}<section><h2>Creature dello scontro</h2>${d.groups.length?d.groups.map(g=>{const e=C.entries.find(e=>e.id===g.id),c=e.combat,cr=({0.125:'1/8',0.25:'1/4',0.5:'1/2'})[e.cr]||e.cr;return `<article class="creature"><h3>${g.count} × ${h(e.nameIt||e.nameEn)}</h3><p>${h(e.nameEn)} · GS ${cr} · ${n(g.inLair?e.xpInLair:e.xp)} PE ciascuno${g.inLair?' · PE di tana':''}</p>${c?.verified?`<p>Riferimenti: ${c.hpAverage} PF medi per esemplare · bonus iniziativa ${c.initiativeBonus>=0?'+':''}${c.initiativeBonus} · punteggio fisso ${c.initiativeScore}.</p>`:'<p>PF e iniziativa: consultare il manuale.</p>'}<small>MM 2025 EN, p. ${e.source.printedPage} (PDF ${e.source.pdfPage})${e.nameIt?' · Nome IT: MM 2014, p. '+e.translationSource.printedPage:' · Traduzione ufficiale non verificata'}</small>${e.dmNote?`<p><small>Consiglio originale del progetto: ${h(e.dmNote)}</small></p>`:''}</article>`;}).join(''):'<p>Nessuna creatura scelta.</p>'}</section><section class="warning"><h2>Limiti e controlli del DM</h2><p>${h(score.disclaimer)}</p>${score.warnings.length?'<ul>'+score.warnings.map(w=>'<li>'+h(warningText[w]||w)+'</li>').join('')+'</ul>':''}<p>Questa è la composizione, non lo stato del combattimento: non riporta PF correnti, turni o round del tracker. I PF sopra sono valori medi di riferimento. Le capacità complete richiedono il manuale.</p></section><footer>Regole incontri: DMG 2024, pp. 114–116 (PDF 117–119), senza moltiplicatori 2014. Livelli misti: somma individuale, convenzione del progetto. Scelta iniziativa e PF: MM 2025 EN, p. 7 (PDF 9). Nomi italiani: riferimento linguistico MM 2014. Nessuna illustrazione del manuale inclusa. Progetto amatoriale non ufficiale.</footer>`;
+}
+function html(input){const d=normalize(input).document;return '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src \'none\'; base-uri \'none\'; form-action \'none\'"><title>'+h(d.title||'Composizione dello scontro')+'</title><style>'+css+'</style></head><body><main>'+printable(d)+'</main></body></html>';}
+const api=Object.freeze({FORMAT,VERSION,MAX_BYTES,create,normalize,parse,config,printable,html,printCSS:css});if(node)module.exports=api;else root.DMEncounterDocument=api;
+})(globalThis);
