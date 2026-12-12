@@ -23,3 +23,15 @@
 
 /* Ricerca testuale sul catalogo, separata dai filtri di generazione. */
 .enc-creature-search{display:flex;gap:14px;align-items:end;margin-bottom:10px}.enc-creature-search label{flex:1}.enc-creature-search .button{flex:none}#enc-add-panel{scroll-margin-top:100px}#enc-add-search-status{min-height:1.65em;margin-bottom:0}#enc-add-panel select{max-width:100%}@media(max-width:540px){.enc-creature-search{flex-direction:column;align-items:stretch}.enc-creature-search .button{align-self:flex-start}.enc-creature-search input{box-sizing:border-box}}
+
+/* Navigazione Scontri e vista sessione: cambia solo la presentazione. */
+#enc-preparation[hidden]{display:none!important}
+.enc-view-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px;background:#f7eddd;border:1px solid #cdb996;border-radius:9px;margin:18px 0;z-index:8}
+.enc-view-tools nav{display:flex;gap:8px;flex-wrap:wrap;flex:1}.enc-view-tools .button{min-height:44px;padding:9px 12px}.enc-view-tools p{flex-basis:100%;margin:0;font-size:13px;color:#665340}
+.enc-view-tools [aria-pressed=true]{background:#54232a;border-color:#54232a}
+#enc-form,#enc-add-panel,#enc-combat,#enc-loot{scroll-margin-top:calc(var(--head,80px) + 22px)}
+.encounter .enc-muted,.encounter small{font-size:14px;line-height:1.7;color:#665744}
+.enc-help{padding:12px 14px;background:#f4ead9;border:1px solid #dbc8a9;border-radius:7px;margin:14px 0}.enc-help summary{font-size:15px;min-height:28px}.enc-help p{margin-bottom:0}
+@media(min-width:1000px){.enc-view-tools{position:sticky;top:calc(var(--head,80px) + 6px)}#enc-form,#enc-add-panel,#enc-combat,#enc-loot{scroll-margin-top:calc(var(--head,80px) + 170px)}}
+@media(max-width:540px){.enc-view-tools{padding:12px;gap:12px}.enc-view-tools nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}.enc-view-tools>button{width:100%}.enc-view-tools p{font-size:13px}.enc-help{padding:12px}.encounter input[type=search]{font-size:16px}}
+@media print{.enc-view-tools{display:none!important}#enc-preparation[hidden]{display:block!important}}

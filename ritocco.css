@@ -100,3 +100,24 @@
 }
 
 @media print{.home-dragon-art{display:none!important}}
+
+/* Al tavolo: scorciatoie e metadati leggibili senza cambiare il tema. */
+@media screen {
+ .table-shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding:18px 20px;margin:18px 0;background:#f6eddd;border:1px solid #d6c2a1;border-radius:9px}
+ .table-shortcuts strong{color:#742d32;font-size:16px;margin-right:4px}
+ .table-shortcuts a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #cdb894;border-radius:6px;background:#fffbf3;color:#624734;font-size:14px;text-decoration:none}
+ .table-shortcuts a:hover{background:#efe0ca;border-color:#9d7651}.table-shortcuts svg{width:18px;height:18px;flex:none}
+ .table-shortcuts a:focus-visible,.table-help summary:focus-visible{outline:3px solid #98752d;outline-offset:3px}
+ .table-help{margin:14px 0;padding:13px 16px;border:1px solid #d7c6aa;border-radius:7px;background:#faf5eb;color:#63513e;font-size:14px;line-height:1.75}
+ .table-help summary{cursor:pointer;font-weight:600;min-height:28px}.table-help[open] summary{margin-bottom:10px}.table-help p{margin:10px 0}.table-help button{margin-top:6px}
+ .local-safety{padding:14px 18px;border-left:4px solid #966f34;background:#f3ead9;border-radius:0 7px 7px 0;margin:18px 0}.local-safety>p{font-size:14px;color:#604d38;margin:0}.local-safety .table-help{padding:9px 0 0;margin:4px 0 0;border:0;background:none}
+ .pg-source,.source-note{font-size:13px;line-height:1.7;color:#695740}
+ .pg-help{font-size:13px!important;line-height:1.8;color:#695740!important}
+ .spell-catalog-item small,.spell-option small,.pg-fixed-spells small{font-size:13px;color:#695740;line-height:1.7}
+ .spell-catalog-item p{color:#67513b;font-size:14px}.spell-catalog-item .pill{font-size:12px;color:#6e342f}
+ .count-label,.card-footer,.catalog-card .subtitle{font-size:13px;color:#695740}
+ .search-meta,.search-result small,.search-foot{font-size:12px;color:#695740}.search-result p{font-size:14px;color:#695740}
+ .pg-catalog-controls select{font-size:14px;min-height:44px;color:#59432f}
+ .local-cards .catalog-card>small{font-size:13px;color:#695740}
+ @media(max-width:600px){.table-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:14px}.table-shortcuts strong{grid-column:1/-1}.table-shortcuts a{text-align:center;font-size:13px;min-width:0;padding:9px 7px}.pg-catalog-controls input,.pg-catalog-controls select{font-size:16px}.table-help{padding:12px}.local-safety{padding:13px}}
+}
