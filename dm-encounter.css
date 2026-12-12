@@ -9,3 +9,14 @@
 .combat-drafts{border:2px solid #85402e;padding:16px;border-radius:8px;background:#fff1d9}.combat-drafts button{margin:4px}
 
 .combat-local{margin:20px 0;padding:16px;border:1px solid #c3a77c;border-radius:12px}.combat-local summary{font-weight:700;cursor:pointer}.combat-sheet-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:16px 0}.combat-sheet{display:flex;gap:10px;align-items:flex-start;padding:12px;background:#fff9ef;border:1px solid #d9c7a8;border-radius:8px;overflow-wrap:anywhere}.combat-sheet input{width:20px;min-width:20px;min-height:20px;margin-top:4px}.combat-sheet small{display:block;margin-top:5px}.combat-local button,.combat-local a{margin:4px 4px 4px 0}
+
+/* Loot sperimentale: eredita il tema, senza intervenire su schede o tracker. */
+#enc-loot {overflow-wrap:anywhere}
+#enc-loot .loot-creatures {padding-left:1.1rem}
+#enc-loot .loot-creatures li {margin:.7rem 0}
+#enc-loot .loot-creatures label {display:inline}
+#enc-loot .loot-result {margin-top:1.2rem;border-top:1px solid var(--border,#867453);padding-top:1rem}
+#enc-loot .loot-stale {border-left:3px solid #a65434;padding-left:.8rem}
+#enc-loot .enc-total {display:block}
+#enc-loot .enc-total small {display:block;font-size:.85rem;margin-top:.5rem}
+#enc-loot textarea {width:100%;box-sizing:border-box}
