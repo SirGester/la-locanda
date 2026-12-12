@@ -20,3 +20,6 @@
 #enc-loot .enc-total {display:block}
 #enc-loot .enc-total small {display:block;font-size:.85rem;margin-top:.5rem}
 #enc-loot textarea {width:100%;box-sizing:border-box}
+
+/* Ricerca testuale sul catalogo, separata dai filtri di generazione. */
+.enc-creature-search{display:flex;gap:14px;align-items:end;margin-bottom:10px}.enc-creature-search label{flex:1}.enc-creature-search .button{flex:none}#enc-add-panel{scroll-margin-top:100px}#enc-add-search-status{min-height:1.65em;margin-bottom:0}#enc-add-panel select{max-width:100%}@media(max-width:540px){.enc-creature-search{flex-direction:column;align-items:stretch}.enc-creature-search .button{align-self:flex-start}.enc-creature-search input{box-sizing:border-box}}
