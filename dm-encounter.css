@@ -52,3 +52,16 @@
 #enc-combat .combat-hp small{flex-basis:100%;line-height:1.5}
 #enc-combat .combat-edit>*{min-width:0}
 #enc-combat .combat-effects-edit small{display:block;line-height:1.5;margin:.8rem 0}
+
+/* Ricerca rapida e consigli locali; tracker v2 mantenuto. */
+.enc-assist .enc-assist-meter{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:15px}
+.enc-assist meter{width:min(100%,420px);height:22px}
+.enc-assist-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:16px 0}
+.enc-assist-card{padding:16px;border:1px solid #cdbb9c;border-radius:8px;background:#fffbf3;min-width:0;overflow-wrap:anywhere}
+.enc-assist-card h3{font-size:18px;margin:0 0 10px}
+.enc-assist-card .button{min-height:44px;white-space:normal;max-width:100%}
+.enc-assist-budget{font-size:18px}
+.enc-origin{font-size:14px;color:#665034;font-weight:600}
+#enc-add{min-height:44px;white-space:normal}
+.enc-assist-help summary{cursor:pointer;min-height:44px;padding:10px 0;font-size:15px}
+
