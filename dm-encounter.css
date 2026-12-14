@@ -74,4 +74,36 @@
 .enc-quantity{min-width:0}.enc-quantity>label{margin-bottom:7px}.enc-quantity-stepper{display:grid;grid-template-columns:44px minmax(64px,1fr) 44px;gap:6px;align-items:center;max-width:260px}.enc-quantity-stepper .button{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:6px;font-size:23px;line-height:1}.enc-quantity-stepper input{height:44px;text-align:center;box-sizing:border-box;padding:8px 2px!important;font-variant-numeric:tabular-nums}@media(max-width:540px){.enc-creature-controls>.enc-quantity{grid-column:1/-1}}
 
 /* Due viste dello stesso tracker: i dati nascosti restano nel form e nelle bozze. */
-.combat-view-tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.combat-view-tools .button,.combat-copy-composition .button{min-height:44px;white-space:normal}.combat-view-tools .button[aria-pressed=true]{outline:2px solid #742d36;outline-offset:2px;background:#f7e8e2;color:#642832}.combat-view-state{padding:12px;border-left:3px solid #8a5d24;background:#f3e7cd}.combat-copy-composition{margin:14px 0}.combat-help{margin:14px 0}.combat-setup-only{display:none}.combat-setup-view .combat-setup-only{display:block}.combat-setup-view [data-combat-edit]>.combat-extra-field,.combat-setup-view .combat-effects-summary,.combat-setup-view .combat-effect-note,.combat-setup-view .combat-reference,.combat-setup-view [data-combat-edit]>.combat-effects-edit,.combat-setup-view .combat-hp{display:none!important}.combat-setup-view [data-combat-edit]{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.combat-setup-view [data-combat-edit]>label:has(input[name=initiative]){grid-column:1}.combat-setup-view [data-combat-edit]>label:has(input[name=hp]){grid-column:2}.combat-setup-view .combat-card{padding:14px;margin:12px 0}.combat-setup-view .combat-card header{margin-bottom:10px}.combat-setup-view [data-combat-edit]>.button{min-height:44px}.combat-setup-view .combat-card .combat-toolbar{margin-bottom:0}@media(max-width:540px){.combat-view-tools .button{flex:1 1 140px}.combat-setup-view [data-combat-edit]{gap:10px}.combat-setup-view .combat-card h3{font-size:20px}}
+
+/* Promemoria manuali, leggibili anche a390px. */
+.combat-reminders-edit{grid-column:1/-1;min-width:0;padding:12px;border:1px solid #bba982;border-radius:8px;background:#fff8e9}
+.combat-reminders-edit summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.combat-reminder-slot{min-width:0;margin:12px 0;padding:12px;border:1px solid #c8b899;border-radius:6px}
+.combat-reminder-slot label{display:block;min-width:0;margin:8px 0;overflow-wrap:anywhere}
+.combat-reminder-slot select,.combat-reminder-slot input[type=text]{box-sizing:border-box;min-width:0;width:100%;max-width:100%;min-height:44px}
+.combat-reminder-slot input[type=checkbox]{width:22px;height:22px;vertical-align:middle}
+.combat-turn-reminders{margin:16px 0;padding:16px;background:#fff7dd;border:2px solid #9b732b;border-radius:10px;overflow-wrap:anywhere}
+.combat-turn-reminders h3,.combat-turn-reminders h4{margin:8px 0}.combat-turn-reminders ul{padding-left:20px}
+.combat-turn-reminders li{padding:10px 0}.combat-turn-reminders li span{display:block}.combat-turn-reminders button{min-height:44px;margin-top:8px;white-space:normal}
+.combat-confirm{overflow-wrap:anywhere}.combat-turn-reminders:focus-visible{outline:3px solid #742d36;outline-offset:3px}
+.combat-turn-reminders .reminder-read{color:#59584c}.combat-turn-reminders .reminder-due{font-weight:600}
+
+/* Righe indipendenti espandibili: stato visuale solo in memoria. */
+#enc-combat .combat-card{display:grid;grid-template-columns:minmax(160px,2fr) minmax(270px,3fr);gap:12px;align-items:start;padding:14px}
+#enc-combat .combat-card header{display:block;margin:0;min-width:0;align-self:center}
+.combat-name-line{display:flex;gap:8px;align-items:center;min-width:0}.combat-name-line h3{font-size:19px;line-height:1.3;flex:1}
+#enc-combat [data-combat=toggle-row]{flex:0 0 44px;width:44px;height:44px;padding:0;min-height:44px;font-size:18px}
+#enc-combat .combat-edit[data-combat-edit]{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+.combat-basic-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+#enc-combat .combat-basic-fields label{grid-column:auto!important;display:block;min-width:0;font-size:13px;margin:0}
+#enc-combat .combat-basic-fields input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:8px}
+.combat-advanced-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.combat-advanced-fields input,.combat-advanced-fields select{box-sizing:border-box;min-width:0;max-width:100%;min-height:44px}
+.combat-advanced-fields .combat-effects-edit,.combat-advanced-fields .combat-reminders-edit,.combat-speed-help{grid-column:1/-1}
+.combat-row-extra{grid-column:1/-1;min-width:0}.combat-apply-help{font-size:12px}
+#enc-combat .combat-card:not(.is-expanded) .combat-advanced-fields,#enc-combat .combat-card:not(.is-expanded) .combat-row-extra,#enc-combat .combat-card:not(.is-expanded) .combat-row-kind{display:none}
+#enc-combat .combat-card:not(.is-expanded):not(.has-draft) .combat-apply,#enc-combat .combat-card:not(.is-expanded):not(.has-draft) .combat-apply-help{display:none}
+#enc-combat .combat-card.is-expanded{grid-template-columns:minmax(0,1fr)}
+#enc-combat .combat-card .combat-apply{min-height:44px}
+.combat-reminders-edit h4,.combat-effects-edit h4{margin:0 0 12px}.combat-row-kind{padding-left:52px}
+@media(max-width:750px){#enc-combat .combat-card{grid-template-columns:minmax(0,1fr)}.combat-advanced-fields{grid-template-columns:minmax(0,1fr)}.combat-basic-fields{gap:8px}}

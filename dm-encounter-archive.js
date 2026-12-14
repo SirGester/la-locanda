@@ -21,7 +21,7 @@ function imports(raw,{id,now}){const x=decode(raw);let items=[],warnings=[];
  if(x?.format===FORMAT){items=normalize(x).items;for(const e of x.items)if(e.preparation)warnings.push(...D.normalize(e.preparation).warnings);}
  else if(x?.format===ENTRY&&x.version===VERSION){items=[entry(x.entry)];if(x.entry.preparation)warnings.push(...D.normalize(x.entry.preparation).warnings);}
  else if(x?.format===D.FORMAT){const result=D.normalize(x);warnings=result.warnings;items=[{name:(x.title||'').replace(/\s+/g,' ').trim()||'Composizione importata',preparation:result.document,combat:null,loot:null}];}
- else if(x?.format===M.FORMAT){items=[{name:'Combattimento importato',preparation:null,combat:M.validate(x),loot:null}];if(x.version===1)warnings.push('Combattimento v1 letto e normalizzato in v2; originale non modificato.');}
+ else if(x?.format===M.FORMAT){items=[{name:'Combattimento importato',preparation:null,combat:M.validate(x),loot:null}];if(x.version<M.VERSION)warnings.push('Combattimento v'+x.version+' letto e normalizzato in v'+M.VERSION+'; originale non modificato.');}
  else if(x?.schema==='la-locanda.loot')items=[{name:'Bottino importato',preparation:null,combat:null,loot:loot(x)}];
  else throw Error('Formato non riconosciuto: usa un archivio, un incontro, una composizione, un combattimento o un bottino della Locanda. Non le schede PG.');
  return {items:items.map(e=>create({...e,id:id()},now)),warnings};}
