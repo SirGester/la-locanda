@@ -1,7 +1,17 @@
 (function(root){'use strict';
-const FORMAT='la-locanda-combattimento',VERSION=1,LIMIT=200;
+const FORMAT='la-locanda-combattimento',VERSION=2,LIMIT=200;
 function integer(n,min,max,label){if(!Number.isInteger(n)||n<min||n>max)throw Error(label+' non valido.');return n;}
 function text(v,max,label){if(typeof v!=='string'||!v.trim()||v.length>max||/[\u0000-\u001f]/.test(v))throw Error(label+' non valido.');return v.trim();}
+const CONDITIONS=Object.freeze({accecato:'Accecato',affascinato:'Affascinato',afferrato:'Afferrato',assordato:'Assordato',avvelenato:'Avvelenato',incapacitato:'Incapacitato',invisibile:'Invisibile',paralizzato:'Paralizzato',pietrificato:'Pietrificato',privo_di_sensi:'Privo di sensi',prono:'Prono',spaventato:'Spaventato',stordito:'Stordito',trattenuto:'Trattenuto'});
+function effects(p){
+ const ac=p.ac===null?null:integer(p.ac,0,100,'Classe Armatura');
+ const tempHP=integer(p.tempHP,0,100000,'PF temporanei'),exhaustion=integer(p.exhaustion,0,6,'Livello di indebolimento');
+ if(typeof p.concentration!=='boolean')throw Error('Concentrazione non valida.');
+ if(!Array.isArray(p.conditions)||p.conditions.length>14||p.conditions.some(c=>!Object.hasOwn(CONDITIONS,c))||new Set(p.conditions).size!==p.conditions.length)throw Error('Condizioni non valide.');
+ if(typeof p.effectNotes!=='string'||p.effectNotes.length>300||/[\u0000-\u001f]/.test(p.effectNotes))throw Error('Note effetti non valide (massimo 300 caratteri, una riga).');
+ return {ac,tempHP,exhaustion,concentration:p.concentration,conditions:[...p.conditions].sort(),effectNotes:p.effectNotes};
+}
+const defaults=()=>({ac:null,tempHP:0,exhaustion:0,concentration:false,conditions:[],effectNotes:''});
 function participant(p){
  if(!p||typeof p!=='object')throw Error('Partecipante non valido.');
  const id=text(p.id,60,'ID');if(!/^p[1-9]\d*$/.test(id))throw Error('ID non valido.');
@@ -11,12 +21,12 @@ function participant(p){
  const hp=p.hp===null?null:integer(p.hp,0,100000,'PF attuali');
  if((hpMax===null)!==(hp===null)||(hp!==null&&hp>hpMax))throw Error('PF attuali e massimi incoerenti.');
  const sourceId=p.sourceId===null?null:text(p.sourceId,100,'Riferimento creatura');
- return {id,name,kind:p.kind,initiative,hpMax,hp,sourceId};
+ return {id,name,kind:p.kind,initiative,hpMax,hp,sourceId,...effects(p)};
 }
 function validate(s){
- if(!s||s.format!==FORMAT||s.version!==VERSION)throw Error('Non è un combattimento della Locanda compatibile.');
+ if(!s||s.format!==FORMAT||![1,VERSION].includes(s.version))throw Error('Non è un combattimento della Locanda compatibile.');
  if(!Array.isArray(s.participants)||s.participants.length>LIMIT)throw Error('Massimo '+LIMIT+' partecipanti.');
- const participants=s.participants.map(participant),ids=new Set(participants.map(p=>p.id));if(ids.size!==participants.length)throw Error('ID duplicati.');
+ const participants=s.participants.map(p=>participant(s.version===1?{...defaults(),...p}:p)),ids=new Set(participants.map(p=>p.id));if(ids.size!==participants.length)throw Error('ID duplicati.');
  const nextId=integer(s.nextId,1,1000000000,'Contatore ID');if(participants.some(p=>Number(p.id.slice(1))>=nextId))throw Error('Contatore ID incoerente.');
  const round=integer(s.round,0,1000000,'Round');
  if(round===0?s.activeId!==null:!ids.has(s.activeId))throw Error('Turno corrente incoerente.');
@@ -24,7 +34,7 @@ function validate(s){
 }
 function empty(){return {format:FORMAT,version:VERSION,round:0,activeId:null,nextId:1,participants:[]};}
 function add(s,data){const n=validate(s);if(n.participants.length>=LIMIT)throw Error('Massimo '+LIMIT+' partecipanti.');
- n.participants.push(participant({id:'p'+n.nextId,name:data.name,kind:data.kind||'creatura',initiative:data.initiative??null,hpMax:data.hpMax??null,hp:data.hp??data.hpMax??null,sourceId:data.sourceId??null}));n.nextId++;return validate(n);}
+ n.participants.push(participant({id:'p'+n.nextId,name:data.name,kind:data.kind||'creatura',initiative:data.initiative??null,hpMax:data.hpMax??null,hp:data.hp??data.hpMax??null,sourceId:data.sourceId??null,...effects({...defaults(),...Object.fromEntries(Object.keys(defaults()).filter(k=>Object.hasOwn(data,k)).map(k=>[k,data[k]]))})}));n.nextId++;return validate(n);}
 function reference(e){
  const c=e?.combat;if(!e?.verified||c?.verified!==true||c.source?.book!=='MM2025-EN'||c.source?.review!=='visuale')return null;
  integer(c.hpAverage,1,100000,'PF medi del catalogo');integer(c.initiativeBonus,-100,100,'Bonus iniziativa');integer(c.initiativeScore,-100,100,'Iniziativa fissa');
@@ -46,7 +56,7 @@ function appendGroups(s,groups,catalog,options={}){
  for(const p of batch.participants)n=add(n,p);return order(n);
 }
 function update(s,id,patch){const n=validate(s),i=n.participants.findIndex(p=>p.id===id);if(i<0)throw Error('Partecipante non trovato.');
- const allowed=['name','kind','initiative','hpMax','hp'];if(!patch||Object.keys(patch).some(k=>!allowed.includes(k)))throw Error('Modifica non valida.');
+ const allowed=['name','kind','initiative','hpMax','hp','ac','tempHP','exhaustion','concentration','conditions','effectNotes'];if(!patch||Object.keys(patch).some(k=>!allowed.includes(k)))throw Error('Modifica non valida.');
  n.participants[i]=participant({...n.participants[i],...patch});return validate(n);
 }
 function adjustHP(s,id,amount,heal){integer(amount,1,100000,'Quantità');if(typeof heal!=='boolean')throw Error('Operazione non valida.');
@@ -66,5 +76,5 @@ function remove(s,id){const n=validate(s),i=n.participants.findIndex(p=>p.id===i
  n.participants.splice(i,1);if(!n.participants.length){n.round=0;n.activeId=null;}else if(n.activeId===id)n.activeId=n.participants[i%n.participants.length].id;return validate(n);
 }
 function parse(raw){if(typeof raw!=='string'||raw.length>300000)throw Error('File troppo grande o non valido (massimo 300 KB di testo).');let s;try{s=JSON.parse(raw);}catch(e){throw Error('JSON non valido.');}return validate(s);}
-const api=Object.freeze({FORMAT,VERSION,LIMIT,empty,validate,add,reference,fromGroups,appendGroups,update,adjustHP,order,swapTie,begin,next,remove,parse});if(typeof module==='object'&&module.exports)module.exports=api;else root.DMEncounterCombat=api;
+const api=Object.freeze({FORMAT,VERSION,LIMIT,CONDITIONS,empty,validate,add,reference,fromGroups,appendGroups,update,adjustHP,order,swapTie,begin,next,remove,parse});if(typeof module==='object'&&module.exports)module.exports=api;else root.DMEncounterCombat=api;
 })(globalThis);

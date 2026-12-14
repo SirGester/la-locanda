@@ -35,3 +35,20 @@
 @media(min-width:1000px){.enc-view-tools{position:sticky;top:calc(var(--head,80px) + 6px)}#enc-form,#enc-add-panel,#enc-combat,#enc-loot{scroll-margin-top:calc(var(--head,80px) + 170px)}}
 @media(max-width:540px){.enc-view-tools{padding:12px;gap:12px}.enc-view-tools nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}.enc-view-tools>button{width:100%}.enc-view-tools p{font-size:13px}.enc-help{padding:12px}.encounter input[type=search]{font-size:16px}}
 @media print{.enc-view-tools{display:none!important}#enc-preparation[hidden]{display:block!important}}
+
+/* Tracker annotazioni v2: nessuna modifica alle altre sezioni. */
+#enc-combat .combat-effects-summary{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}
+#enc-combat .combat-effects-summary span{border:1px solid var(--line,#635344);border-radius:6px;padding:.3rem .55rem;font-size:.95rem}
+#enc-combat .combat-effect-note{overflow-wrap:anywhere;white-space:pre-wrap}
+#enc-combat .combat-effects-edit{grid-column:1/-1;width:100%;min-width:0}
+#enc-combat .combat-effects-edit summary{cursor:pointer;min-height:44px;padding:.7rem 0}
+#enc-combat .combat-effects-edit fieldset{min-width:0;border:1px solid var(--line,#635344);border-radius:8px;padding:.7rem}
+#enc-combat .combat-conditions{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.3rem}
+#enc-combat .combat-conditions label{display:flex;flex-direction:row;align-items:center;gap:.5rem;min-height:44px;cursor:pointer}
+#enc-combat .combat-effects-edit label{font-size:15px;color:#382f29;line-height:1.5}
+#enc-combat .combat-effects-edit legend{font-size:14px;color:#594b3c}
+#enc-combat .combat-conditions input{width:22px;min-width:22px;height:22px;margin:0}
+#enc-combat .combat-effects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:.8rem 0}
+#enc-combat .combat-hp small{flex-basis:100%;line-height:1.5}
+#enc-combat .combat-edit>*{min-width:0}
+#enc-combat .combat-effects-edit small{display:block;line-height:1.5;margin:.8rem 0}
